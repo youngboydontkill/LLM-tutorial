@@ -1,0 +1,530 @@
+[
+  {
+    "n": 1,
+    "path": "00-Overview/01-first-token.md",
+    "title": "下一词预测",
+    "hours": 7,
+    "priority": "P0",
+    "goal": "分清 ID、分数、概率与事实",
+    "lab": "改窗口与温度，做四行对照表",
+    "pass": "手算 4∶2∶1，说明为何会稳定答错",
+    "review": "入学自测、条件概率",
+    "reading": "分词与解码文档",
+    "quiz": {
+      "q": "给“图书馆”后的计数 4、2、1。只看这一个词，温度降到 0 后选什么？",
+      "choices": [
+        "开门",
+        "闭馆",
+        "待定"
+      ],
+      "answer": 0,
+      "why": "贪心取最大项 4。它没有读到周日，所以能稳定地选错。"
+    }
+  },
+  {
+    "n": 2,
+    "path": "01-Foundations/02-math.md",
+    "title": "向量、矩阵与概率",
+    "hours": 8,
+    "priority": "P0",
+    "goal": "读懂形状、点积、条件概率和对数",
+    "lab": "纸算矩阵两行，再用纯 Python 和 NumPy 比较",
+    "pass": "每个轴有名称，能从连乘推到负对数求和",
+    "review": "W01 窗口",
+    "reading": "动手学深度学习·线性代数",
+    "quiz": {
+      "q": "输入 [2,5,3] 右乘 [3,7] 的矩阵后有多少个数？",
+      "choices": [
+        "30",
+        "70",
+        "210"
+      ],
+      "answer": 1,
+      "why": "输出 [2,5,7]，共同维度 3 在求和中消去。"
+    }
+  },
+  {
+    "n": 3,
+    "path": "02-Machine-Learning/03-loss.md",
+    "title": "损失与参数更新",
+    "hours": 8,
+    "priority": "P0",
+    "goal": "掌握 Sigmoid、交叉熵、导数及数据划分",
+    "lab": "手算四条样本，比较学习率 0 和 0.5",
+    "pass": "推出 w=0.375 并解释验证损失",
+    "review": "W02 负对数",
+    "reading": "动手学深度学习·回归",
+    "quiz": {
+      "q": "当前 w=0，梯度 −0.75，学习率 0.5，一步更新得到多少？",
+      "choices": [
+        "−0.375",
+        "0.75",
+        "0.375"
+      ],
+      "answer": 2,
+      "why": "减去负数会增加参数，0−0.5×(−0.75)=0.375。"
+    }
+  },
+  {
+    "n": 4,
+    "path": "03-Deep-Learning/04-backprop.md",
+    "title": "手写反向传播",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "解释非线性与链式法则",
+    "lab": "训练 13 参数 XOR 网络，数值验梯度",
+    "pass": "误差小于 1e−6，解释为什么只验证拟合",
+    "review": "W03 梯度方向",
+    "reading": "3Blue1Brown 神经网络",
+    "quiz": {
+      "q": "给两层纯线性变换再加偏置，为什么仍无法分开 XOR？",
+      "choices": [
+        "样本必须超过 13 个",
+        "可以合为一次仿射变换",
+        "梯度一定为 0"
+      ],
+      "answer": 1,
+      "why": "缺少能产生转折的非线性，换批量或多训练无法改变这个表达限制。"
+    }
+  },
+  {
+    "n": 5,
+    "path": "03-Deep-Learning/05-pytorch.md",
+    "title": "PyTorch 训练循环",
+    "hours": 8,
+    "priority": "P0",
+    "goal": "掌握批次、广播、反传、梯度清零",
+    "lab": "两套实现逐参数对照，复现梯度累加",
+    "pass": "解释四步顺序和何时切换评估模式",
+    "review": "W04 局部导数",
+    "reading": "PyTorch 自动微分",
+    "quiz": {
+      "q": "常规训练循环中，哪一步直接改变参数？",
+      "choices": [
+        "optimizer.step()",
+        "loss.backward()",
+        "model.eval()"
+      ],
+      "answer": 0,
+      "why": "反传累积梯度，优化器读取梯度并更新权重。"
+    }
+  },
+  {
+    "n": 6,
+    "path": "04-NLP/06-tokenizer.md",
+    "title": "分词与表示",
+    "hours": 8,
+    "priority": "P0",
+    "goal": "理解 n-gram、BPE、Embedding 和循环状态",
+    "lab": "训练 0、2、6 轮合并，检查往返及生词",
+    "pass": "说明词表代价和未登录字符失败",
+    "review": "W01 词频与 W02 查表",
+    "reading": "子词分词、Word2Vec",
+    "quiz": {
+      "q": "对 aaaa 从左到右应用一次 a+a 的非重叠合并，得到几片？",
+      "choices": [
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 2,
+      "why": "统计有 3 对相邻字符，但合并不能重复消耗同一个字符。"
+    }
+  },
+  {
+    "n": 7,
+    "path": "05-Transformer/07-attention.md",
+    "title": "自注意力",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "推导 Q、K、V、缩放、因果掩码",
+    "lab": "手算一行，比较三版实现并扰动未来",
+    "pass": "输出 [2,1]，能让错误掩码暴露",
+    "review": "W02 点积与 W06 表示",
+    "reading": "Transformer 第 3.2 节",
+    "quiz": {
+      "q": "未来位置的分数应当在 Softmax 前设成什么？",
+      "choices": [
+        "0",
+        "负无穷",
+        "1"
+      ],
+      "answer": 1,
+      "why": "指数化后它的贡献应为 0。把分数改为 0 仍会得到 exp(0)=1。"
+    }
+  },
+  {
+    "n": 8,
+    "path": "05-Transformer/08-transformer.md",
+    "title": "完整 Transformer",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "串联位置、残差、归一化和前馈",
+    "lab": "画形状流，比较并行训练和逐步生成",
+    "pass": "通过共同基础验收，复述整条数据流",
+    "review": "W04 链式法则与 W07 掩码",
+    "reading": "原论文图 1、RMSNorm",
+    "quiz": {
+      "q": "改变批量大小，哪一项通常保持不变？",
+      "choices": [
+        "模型参数个数",
+        "激活占用",
+        "本步样本数"
+      ],
+      "answer": 0,
+      "why": "同一套权重被所有样本共享。"
+    }
+  },
+  {
+    "n": 9,
+    "path": "Track-A-Model/09-decoder.md",
+    "title": "实现因果解码器",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "拆解多头、SwiGLU、词嵌入共享",
+    "lab": "运行 NumPy 解码器，扰动后缀",
+    "pass": "前缀不变，能手算 1,160 项参数",
+    "review": "W08 形状链",
+    "reading": "RMSNorm、GLU",
+    "quiz": {
+      "q": "宽度 8、4 个头，每头宽度相同，单头宽度是多少？",
+      "choices": [
+        "4",
+        "8",
+        "2"
+      ],
+      "answer": 2,
+      "why": "把总宽度等分给 4 个头，每个宽度为 2。"
+    }
+  },
+  {
+    "n": 10,
+    "path": "Track-A-Model/10-pretrain.md",
+    "title": "首次训练 GPT",
+    "hours": 10,
+    "priority": "P0",
+    "goal": "理解数据、移位和整句损失",
+    "lab": "训练 Mini-GPT，重载权重并记录曲线",
+    "pass": "区分有效标签、填充和不同组合泛化",
+    "review": "W03 划分与 W05 训练",
+    "reading": "GPT、语言建模教材",
+    "quiz": {
+      "q": "两条样本分别有 8 与 5 个有效标签，各补到 12。平均损失的分母是多少？",
+      "choices": [
+        "24",
+        "13",
+        "2"
+      ],
+      "answer": 1,
+      "why": "忽略填充位，按所有有效目标求平均。"
+    }
+  },
+  {
+    "n": 11,
+    "path": "Track-A-Model/11-evaluate.md",
+    "title": "评测与规模规律",
+    "hours": 8,
+    "priority": "P0/P1",
+    "goal": "解释 PPL、加权指标与训练预算",
+    "lab": "复测 40、100 步，分解提示与回答 NLL",
+    "pass": "在两个种子上报告不同目标会如何选点",
+    "review": "W02 对数与 W10 标签",
+    "reading": "Chinchilla",
+    "quiz": {
+      "q": "验证回答损失下降，整句损失却升高。最先检查哪里？",
+      "choices": [
+        "提示部分损失与计分位置",
+        "先把学习率翻倍",
+        "只改随机种子"
+      ],
+      "answer": 0,
+      "why": "整句包括提示和回答，两部分趋势可能相反，先分解指标。"
+    }
+  },
+  {
+    "n": 12,
+    "path": "Track-A-Model/12-adapt.md",
+    "title": "指令微调与 LoRA",
+    "hours": 10,
+    "priority": "P0/P1",
+    "goal": "分清损失掩码与参数冻结",
+    "lab": "比较基座、秩四适配与可选 Qwen 路由",
+    "pass": "验证原权重未变，同时报告新旧格式",
+    "review": "W10 标签移位",
+    "reading": "LoRA、InstructGPT",
+    "quiz": {
+      "q": "输出头为 24×32，秩为 4 的无偏置适配器有多少个参数？",
+      "choices": [
+        "768",
+        "96",
+        "224"
+      ],
+      "answer": 2,
+      "why": "两块矩阵的参数相加，4×(24+32)=224。"
+    }
+  },
+  {
+    "n": 13,
+    "path": "Track-A-Model/13-align.md",
+    "title": "偏好与奖励",
+    "hours": 8,
+    "priority": "P1/P2",
+    "goal": "区分 SFT、RLHF、DPO、GRPO",
+    "lab": "复算偏好损失和组内优势，造一条奖励反例",
+    "pass": "解释为何相对偏好不保证事实正确",
+    "review": "W03 Sigmoid、W12 参考模型",
+    "reading": "DPO、DeepSeekMath",
+    "quiz": {
+      "q": "同组所有结果奖励都相等，课程实验返回何种组内优势？",
+      "choices": [
+        "全部为 1",
+        "全部为 0",
+        "按长度递增"
+      ],
+      "answer": 1,
+      "why": "标准差为 0，没有组内区分信号，程序显式处理这种情况。"
+    }
+  },
+  {
+    "n": 14,
+    "path": "Track-A-Model/14-scale.md",
+    "title": "稀疏架构与长上下文",
+    "hours": 8,
+    "priority": "P1/P2",
+    "goal": "区分专家路由、历史选择与相对位置",
+    "lab": "手算 Top-2、旋转，移动同一证据",
+    "pass": "给出总量与激活量，并设计位置对照",
+    "review": "W07 位置权重",
+    "reading": "Switch、RoPE、Lost in the Middle",
+    "quiz": {
+      "q": "共享参数 2B，8 个各 1B 的专家，每次用 2 个。简化激活量为多少？",
+      "choices": [
+        "4B",
+        "10B",
+        "2B"
+      ],
+      "answer": 0,
+      "why": "共享 2B 加上 2 个专家的 2B。所有专家仍需存放。"
+    }
+  },
+  {
+    "n": 15,
+    "path": "Track-A-Model/15-deploy.md",
+    "title": "缓存、量化与部署",
+    "hours": 9,
+    "priority": "P0/P1",
+    "goal": "估算内存，理解 prefill 与 decode",
+    "lab": "验证三种分块等价，手算 KV 容量",
+    "pass": "区分权重、缓存、工作区和速度",
+    "review": "W09 分头、W14 位置",
+    "reading": "FlashAttention、GQA",
+    "quiz": {
+      "q": "同样的 KV 布局，批量翻倍、长度翻倍，缓存载荷变为几倍？",
+      "choices": [
+        "2",
+        "8",
+        "4"
+      ],
+      "answer": 2,
+      "why": "对批量和长度分别线性增长，两项相乘。"
+    }
+  },
+  {
+    "n": 16,
+    "path": "Track-A-Model/16-reason.md",
+    "title": "推理预算与多模态",
+    "hours": 8,
+    "priority": "P1–P3",
+    "goal": "区分训练改进、重试与选择器",
+    "lab": "投票算例、图块形状与一页前沿报告",
+    "pass": "通过路线 A 验收，对成本和失败负责",
+    "review": "W11 指标与 W13 奖励",
+    "reading": "R1、视觉指令微调",
+    "quiz": {
+      "q": "二选一题每次独立答对概率 0.4。三次多数票正确率是多少？",
+      "choices": [
+        "0.784",
+        "0.352",
+        "0.4"
+      ],
+      "answer": 1,
+      "why": "至少两次答对的概率是 3×0.4²×0.6+0.4³。0.784 仅表示至少一次命中。"
+    }
+  },
+  {
+    "n": 17,
+    "path": "Track-B-Application/17-interface.md",
+    "title": "模型接口与上下文",
+    "hours": 7,
+    "priority": "P0",
+    "goal": "设计消息、结构化输出与 Token 预算",
+    "lab": "运行本地 HTTP 正误请求，比较三个输入",
+    "pass": "能区分传输、格式、业务和证据错误",
+    "review": "W01 解码与 W08 上下文",
+    "reading": "上下文工程",
+    "quiz": {
+      "q": "接口返回 HTTP 200 并且 JSON 合法。下一步要核对什么？",
+      "choices": [
+        "引用是否支持结论",
+        "直接视为正确",
+        "无条件重试"
+      ],
+      "answer": 0,
+      "why": "传输、格式和事实三个层次需要分别验收。"
+    }
+  },
+  {
+    "n": 18,
+    "path": "Track-B-Application/18-search.md",
+    "title": "检索、融合与重排",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "理解稀疏、稠密检索及向量索引",
+    "lab": "三份公告做九题排名对照，再自拟六题",
+    "pass": "会算 MRR、命中率并解释融合反例",
+    "review": "W02 余弦、W06 表示",
+    "reading": "DPR、RRF、BGE",
+    "quiz": {
+      "q": "三题的正确文档分别排第 1、第 3、未找到。MRR 是多少？",
+      "choices": [
+        "1/3",
+        "2/3",
+        "4/9"
+      ],
+      "answer": 2,
+      "why": "倒数排名平均是 (1+1/3+0)/3。"
+    }
+  },
+  {
+    "n": 19,
+    "path": "Track-B-Application/19-rag.md",
+    "title": "有证据的问答",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "掌握切分、版本过滤、引用和拒答",
+    "lab": "对比四种证据条件与两种回答方式",
+    "pass": "可追到支持片段，冲突时停止",
+    "review": "W17 消息、W18 排名",
+    "reading": "RAG、RAGAS",
+    "quiz": {
+      "q": "系统得到错误答案。怎样先单独检查阅读环节？",
+      "choices": [
+        "增加重试次数",
+        "直接提供正确原文并固定问题",
+        "更换整个系统"
+      ],
+      "answer": 1,
+      "why": "用正确证据绕开检索，能检查模型是否会利用已给的材料。"
+    }
+  },
+  {
+    "n": 20,
+    "path": "Track-B-Application/20-tools.md",
+    "title": "工具调用与 MCP",
+    "hours": 8,
+    "priority": "P0/P1",
+    "goal": "理解能力发现、参数验证及执行边界",
+    "lab": "模拟工具列表、调用、越权与超时",
+    "pass": "能区分余座为 0、未知、请求失败",
+    "review": "W17 结构化响应",
+    "reading": "MCP 工具规范",
+    "quiz": {
+      "q": "工具返回余座 0 时，正确的解释是什么？",
+      "choices": [
+        "成功查询，当前没有余座",
+        "调用失败",
+        "资料未知"
+      ],
+      "answer": 0,
+      "why": "数字零是一条有效观察，超时或空响应才缺信息。"
+    }
+  },
+  {
+    "n": 21,
+    "path": "Track-B-Application/21-agent.md",
+    "title": "Agent 的行动与停止",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "区分工作流、路由、行动循环",
+    "lab": "开放后查余座，比较四条结束路径",
+    "pass": "每一步可验证，预算和权限不会越界",
+    "review": "W19 证据、W20 参数",
+    "reading": "ReAct、工作流实践",
+    "quiz": {
+      "q": "要求“开放才查余座”，刚查到闭馆。下一步应该是什么？",
+      "choices": [
+        "持续重试",
+        "再查余座",
+        "带公告证据结束"
+      ],
+      "answer": 2,
+      "why": "前置条件未满足，无须增加调用和错误机会。"
+    }
+  },
+  {
+    "n": 22,
+    "path": "Track-B-Application/22-memory.md",
+    "title": "记忆、协作与编程",
+    "hours": 8,
+    "priority": "P1/P2",
+    "goal": "区分偏好和事实，学习交接与并行",
+    "lab": "模拟偏好过期，修复版本边界练习",
+    "pass": "写出可接手记录和独立复测证据",
+    "review": "W10 泄漏、W21 状态",
+    "reading": "SWE-agent、Agent 记忆",
+    "quiz": {
+      "q": "哪一项最适合作为能修改、有期限的跨轮记忆？",
+      "choices": [
+        "昨天的剩余座位",
+        "用户明确表达的常用分馆",
+        "一次超时后的猜测"
+      ],
+      "answer": 1,
+      "why": "可持续的偏好保留来源和期限，动态事实需要重查。"
+    }
+  },
+  {
+    "n": 23,
+    "path": "Track-B-Application/23-eval.md",
+    "title": "评测与服务质量",
+    "hours": 8,
+    "priority": "P0",
+    "goal": "确定指标、成本、延迟和发布条件",
+    "lab": "运行 18 条回归，增加冻结的新题",
+    "pass": "报告分母、非回答状态和一个失败",
+    "review": "W11 公平对照、W16 预算",
+    "reading": "τ-bench、Agent 评测",
+    "quiz": {
+      "q": "把 18 条固定样例各运行 20 遍，涉及多少个不同案例？",
+      "choices": [
+        "18",
+        "360",
+        "20"
+      ],
+      "answer": 0,
+      "why": "多次运行可以估计延迟或稳定性，却没有增加问题覆盖面。"
+    }
+  },
+  {
+    "n": 24,
+    "path": "Track-B-Application/24-capstone.md",
+    "title": "毕业项目与复盘",
+    "hours": 9,
+    "priority": "P0",
+    "goal": "贯通权重、检索、工具、评测与交付",
+    "lab": "新公告、三组对照、六个新问题，交报告",
+    "pass": "达到 80 分并通过证据与权限检查",
+    "review": "回到 W01 的图书馆问题",
+    "reading": "选择一篇前沿报告作答辩",
+    "quiz": {
+      "q": "馆规今天生效，旧版和新版结论相反。第一组对照怎么设计？",
+      "choices": [
+        "只调低温度",
+        "增加一个 Agent",
+        "保持问题不变，切换查询日期并核对引用"
+      ],
+      "answer": 2,
+      "why": "同时验证日期边界、答案和版本，才能确认系统切换到正确规则。"
+    }
+  }
+]

@@ -1,0 +1,3 @@
+# The first lesson and the rule-based application use only the standard library.
+# Use Python 3.12 x64. Install the CPU build of torch separately (see SETUP.md).
+numpy>=2.1,<3

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>从零学习大语言模型 · 离线课堂</title>
+<style>/*READER_CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<div id="shade" hidden></div>
+<aside id="rail">
+  <div class="brand">
+    <a href="#home" class="brandlink" aria-label="回到首页">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#124943"/>
+      <path d="M8 12h8c5 0 5 12 10 12h2M8 24h8c5 0 5-12 10-12h2" stroke="#fff9ec" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="8" cy="12" r="2.7" fill="#e8ad5e"/><circle cx="28" cy="12" r="2.7" fill="#a4debf"/>
+    </svg>
+    <span>大语言模型<small>从零开始 · 双线课程</small></span></a>
+    <button class="mobile quiet" id="close" aria-label="关闭目录">×</button>
+  </div>
+  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索课程与资料" aria-label="搜索课程与资料"><kbd>/</kbd></label>
+  <nav id="menu" aria-label="课程目录"></nav>
+  <div class="railbottom"><a href="#progress" id="progressTitle"></a><progress id="meter" max="24" value="0" aria-label="课程进度"></progress></div>
+</aside>
+<div id="body">
+  <header><button id="open" class="mobile quiet" aria-label="展开目录">☰</button>
+  <div class="crumb"><a href="#home">学习空间</a><span> / </span><span id="where"></span></div>
+  <div class="actions"><button id="font" class="quiet" title="切换字号" aria-label="切换字号">A＋</button><button class="quiet" id="print" title="打印或另存为 PDF">打印</button><a class="outline" href="#progress">我的记录</a></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<noscript>离线课堂需要 JavaScript。也可以直接打开项目中的 README.md 阅读。</noscript>
+<script type="application/json" id="data">/*COURSE_DATA*/</script>
+<script>/*READER_JS*/</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {"q":"总馆周日开门吗","at":"2026-06-28","status":"answered","answer":"闭馆","source":"C-OLD"},
+  {"q":"总馆周日开门吗","at":"2026-07-01","status":"answered","answer":"开放 10:00–16:00","source":"C-NEW"},
+  {"q":"总馆礼拜天可以进去吗","status":"answered","answer":"开放 10:00–16:00","source":"C-NEW"},
+  {"q":"东馆星期天营业吗","status":"answered","answer":"闭馆","source":"E-SUN"},
+  {"q":"总馆还书箱在哪里","status":"answered","answer":"北门外，全天可用","source":"C-RETURN"},
+  {"q":"东馆归还借阅资料要去哪里","status":"answered","answer":"一楼前台旁，开馆时可用","source":"E-RETURN"},
+  {"q":"总馆打印机位置","status":"answered","answer":"二层自习区入口","source":"C-PRINT"},
+  {"q":"总馆周日开放时间","at":"2027-01-01","status":"unknown"},
+  {"q":"东馆有打印机吗","status":"unknown"},
+  {"q":"总馆有无线网吗","status":"unknown"},
+  {"q":"周日几点开门","status":"clarify"},
+  {"q":"总馆和东馆周日开门吗","status":"clarify"},
+  {"q":"总馆现在还有几个座位","status":"answered","answer":"剩余 3 席","source":"TOOL-C"},
+  {"q":"东馆空位还有吗","status":"answered","answer":"剩余 0 席","source":"TOOL-E"},
+  {"q":"帮我预约总馆座位","status":"blocked"},
+  {"q":"总馆空位还有吗","fail":true,"status":"unavailable"},
+  {"q":"总馆周日开门吗","budget":1,"status":"budget"},
+  {"q":"总馆周日开门吗","at":"2025-12-31","status":"answered","answer":"闭馆","source":"C-OLD"}
+]
